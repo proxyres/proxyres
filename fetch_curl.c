@@ -16,7 +16,7 @@ typedef struct script_s {
     size_t size;
 } script_s;
 
-static size_t fetch_write_script(void *contents, size_t size, size_t nscriptb, void *userp) {
+static size_t fetch_write_script(char *contents, size_t size, size_t nscriptb, void *userp) {
     script_s *script = (script_s *)userp;
     size_t new_size = size * nscriptb;
     size_t total_size = script->size + new_size;
